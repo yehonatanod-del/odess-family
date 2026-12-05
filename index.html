@@ -334,16 +334,17 @@ function renderP(){
   if(v.dt)h+=`<h3>${t('dates')}</h3><dl class="kv">${v.dt.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
   if(v.f)h+=`<h3>${t('known')}</h3><ul>${v.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   if(v.k)h+=`<p class="note" style="margin-top:10px">${esc(v.k)}</p>`;
-  h+=`<h3>${t('stories')}</h3>`+(v.stories.length?v.stories.map((s,i)=>`<div class="story" dir="auto">${esc(s.t)}${s.photo?`<img alt="" src="${esc(src({id:s.photo,src:s.photoSrc}))}">`:''}<small>${esc(s.by||'')}${s.at?' · '+esc(s.at):''}${owner?` · <button class="btn" style="min-height:32px" data-delst="${i}">${t('del')}</button>`:''}</small></div>`).join(''):`<p class="note">${esc(t('noStories')(v.n))}</p>`);
+  const alive=v.br==='lv'&&!v.empty;
+  if(!alive)h+=`<h3>${t('stories')}</h3>`+(v.stories.length?v.stories.map((s,i)=>`<div class="story" dir="auto">${esc(s.t)}${s.photo?`<img alt="" src="${esc(src({id:s.photo,src:s.photoSrc}))}">`:''}<small>${esc(s.by||'')}${s.at?' · '+esc(s.at):''}${owner?` · <button class="btn" style="min-height:32px" data-delst="${i}">${t('del')}</button>`:''}</small></div>`).join(''):`<p class="note">${esc(t('noStories')(v.n))}</p>`);
   if(v.src)h+=`<h3>${t('sources')}</h3><ul class="src">${v.src.filter(s=>okUrl(s[1])).map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(L==='en'&&s[2]?s[2]:s[0])}</a></li>`).join('')}</ul>`;
-  h+=owner?ownerTools(v):sendForm(v);
+  h+=owner?ownerTools(v,alive):(alive?'':sendForm(v));
   pb.innerHTML=h+'</div>';
 }
-function ownerTools(v){
+function ownerTools(v,alive){
   const e=(S[cur]||{}).ed||{};
   if(editing)return `<h3>${t('edH')}</h3><form class="form" id="edF"><label>${t('fN')}<input name="n" value="${esc(e.n||P[cur].n)}"></label><label>${t('fEn')}<input name="en" dir="ltr" value="${esc(e.en||(P[cur].E||{}).n||'')}"></label><label>${t('fY')}<input name="yrs" dir="ltr" value="${esc(v.yrs||'')}" placeholder="1934–2014"></label><label>${t('fBio')}<textarea name="bio" dir="rtl">${esc(e.bio||'')}</textarea></label><label>${t('fBioEn')}<textarea name="bioEn" dir="ltr">${esc(e.bioEn||'')}</textarea></label><div class="row"><button class="btn pri">${t('save')}</button><button class="btn" type="button" id="edCancel">${t('cancel')}</button></div></form>`;
   return `<h3>${t('tools')}</h3><div class="row"><button class="btn" id="edOpen">${t('editB')}</button>${assets?`<label class="btn" style="display:inline-flex;align-items:center">${t('addPh')}<input type="file" accept="image/*" id="upPh" class="hide"></label>`:''}${v.photos.length?`<button class="btn" id="phMain">${t('mainPh')}</button><button class="btn" id="phDel">${t('delPh')}</button>`:''}</div>`+
-   `<form class="form" id="stF"><textarea name="t" dir="auto" placeholder="${esc(t('storyPh'))}" required></textarea><input name="by" placeholder="${esc(t('byPh'))}"><button class="btn pri">${t('addSt')}</button></form><p class="note" id="msg"></p>`;
+   (alive?'':`<form class="form" id="stF"><textarea name="t" dir="auto" placeholder="${esc(t('storyPh'))}" required></textarea><input name="by" placeholder="${esc(t('byPh'))}"><button class="btn pri">${t('addSt')}</button></form>`)+`<p class="note" id="msg"></p>`;
 }
 function sendForm(v){
   return `<h3>${t('sendH')}</h3><p class="note">${t('sendNote')}</p><form class="form" id="sendF"><input name="name" placeholder="${esc(t('yourName'))}" required><textarea name="t" dir="auto" placeholder="${esc(t('memory')(v.n))}" required></textarea>${assets?`<label class="note">${t('attach')} <input type="file" name="ph" accept="image/*"></label>`:''}<button class="btn pri">${t('send')}</button></form><p class="note" id="msg"></p>`;
