@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>אילן היוחסין של משפחת אודס</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: רך, ארכיוני, מכבד — אלבום משפחתי ולא דשבורד
+   IDEA: אילן יוחסין בצורת שעון חול: לארי ובלומי באמצע, האבות למעלה, הצאצאים למטה
+   PICTURE: העץ עצמו, מיד מתחת לכותרת, עם עיגולי תמונה וקווים מדורגים
+   COLOUR and TYPE: לבן נקי, דיו כהה; אודס בכחול-ים, רביצקי בשזיף, הדורות שלנו בזית; Frank Ruhl Libre לשמות, Assistant לטקסט
+   LAYOUT: כותרת, סרגל כלים עם מתג שפה, משטח עץ נגלל; חלון פרטים נשלף מהצד */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf8,#14161a);--ink:light-dark(#1e1c1a,#ece8e2);--mute:light-dark(#6b655e,#a59f97);--line:light-dark(#d8d2c9,#3a3d44);--card:light-dark(#fff,#1d2025);--od:light-dark(#1f5f6b,#6cb7c4);--rv:light-dark(#7a3b5c,#d28bb0);--lv:light-dark(#566b2f,#a9c27a);--soft:light-dark(#f1eee9,#22252b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Assistant,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.nm{font-family:'Frank Ruhl Libre',Georgia,serif;font-weight:700;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--od);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px max(4vw,16px) 10px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(28px,4vw,42px);line-height:1.05;text-wrap:balance}
+header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px max(4vw,16px);border-block:1px solid var(--line);background:var(--soft);position:sticky;top:0;z-index:5}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.btn.pri{background:var(--od);border-color:var(--od);color:#fff}
+.btn.lang{font-weight:700;border-color:var(--od);color:var(--od)}
+.bar select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;max-width:240px}
+.bar .sp{flex:1}
+.badge{display:inline-block;min-width:22px;padding:0 6px;border-radius:11px;background:var(--rv);color:#fff;font-size:13px;margin-inline-start:6px}
+#status{font-size:13px;color:var(--mute)}
+</style>
+<header>
+  <div>
+    <h1 data-t="title">אילן היוחסין — אודס ורביצקי</h1>
+    <p data-t="intro">מאודסה ומביאליסטוק, דרך הברונקס, אל ארץ ישראל. לוחצים על שם כדי לראות פרטים, תמונות וסיפורים.</p>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--od)"></i><span data-t="lgOd">ענף אודס (אודסקי)</span></span>
+    <span><i style="background:var(--rv)"></i><span data-t="lgRv">ענף רביצקי</span></span>
+    <span><i style="background:var(--lv)"></i><span data-t="lgLv">הדורות שלנו</span></span>
+  </div>
+</header>
+<div class="bar">
+  <button class="btn lang" id="langBtn" lang="en">English</button>
+  <button class="btn" id="zin" aria-label="+">＋</button>
+  <button class="btn" id="zout" aria-label="-">－</button>
+  <button class="btn" id="zfit" data-t="fit">כל העץ</button>
+  <select id="jump" aria-label="jump"></select>
+  <span class="sp"></span>
+  <span id="status"></span>
+  <button class="btn pri hide" id="inboxBtn"><span data-t="inbox">סיפורים שהתקבלו</span><span class="badge" id="inboxN">0</span></button>
+</div>
+
+<style>
+#wrap{direction:ltr;position:relative;overflow:auto;height:calc(100vh - 150px);min-height:460px;cursor:grab;background:radial-gradient(circle at 50% 60%,var(--soft),transparent 70%)}
+#wrap.drag{cursor:grabbing}
+#sizer{position:relative}
+#tree{position:absolute;top:0;left:0;transform-origin:0 0}
+#tree svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+#tree path{fill:none;stroke:var(--line);stroke-width:2}
+.node{position:absolute;width:150px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:8px 6px 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);box-shadow:0 1px 0 var(--line),0 6px 16px -12px #0006;transition:transform .15s}
+.node:hover{transform:translateY(-2px)}
+.node .ph{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 20px 'Frank Ruhl Libre',serif;color:#fff;overflow:hidden;border:3px solid var(--card);outline:2px solid var(--c)}
+.node .ph img{width:100%;height:100%;object-fit:cover}
+.node .nm{font-size:15px;line-height:1.2}
+.node .yr{font-size:13px;color:var(--mute);white-space:nowrap}
+.node.empty{border-style:dashed;background:transparent;box-shadow:none}
+.node.empty .ph{background:transparent!important;color:var(--mute);outline-style:dashed}
+.node .dot{position:absolute;top:8px;inset-inline-start:8px;font-size:11px;color:var(--rv)}
+</style>
+<div id="wrap" aria-label="tree"><div id="sizer"><div id="tree"></div></div></div>
+
+<style>
+#panel{position:fixed;top:0;bottom:0;right:0;width:min(480px,100vw);background:var(--card);border-inline-start:1px solid var(--line);box-shadow:0 0 40px -20px #000a;z-index:20;overflow-y:auto;transform:translateX(105%);transition:transform .25s;padding:20px 22px 40px}
+[dir=rtl] #panel{right:auto;left:0;transform:translateX(-105%)}
+[dir] #panel.open{transform:none}
+#panel .x{position:sticky;top:0;float:inline-end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px}
+#panel h2{font-size:30px;line-height:1.1;margin-top:4px}
+.sub{color:var(--mute);margin:4px 0 12px}
+.cert{display:inline-block;font-size:13px;padding:2px 10px;border-radius:12px;border:1px solid var(--c);color:var(--c)}
+.hero{width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--soft);display:grid;place-items:center;margin:12px 0;color:var(--mute)}
+.hero img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.thumbs button{flex:none;width:72px;height:72px;padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;scroll-snap-align:start;background:var(--soft)}
+.thumbs button.on{border-color:var(--od)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+#panel h3{font-size:19px;margin:22px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+#panel ul{padding-inline-start:20px;margin:0}
+#panel li{margin-bottom:6px}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+dl.kv dt{color:var(--mute)}dl.kv dd{margin:0}
+.story{background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:10px;white-space:pre-wrap}
+.story small{display:block;color:var(--mute);margin-top:6px;white-space:normal}
+.story img{max-width:100%;border-radius:8px;margin-top:8px}
+.form{display:grid;gap:8px;margin-top:8px}
+.form input,.form textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.form textarea{min-height:110px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:14px;color:var(--mute)}
+.ok{color:var(--lv);font-weight:600}
+.src a{color:var(--od);overflow-wrap:anywhere}
+.cap{font-size:14px;color:var(--mute);margin-top:6px}
+</style>
+<aside id="panel" aria-hidden="true"><button class="x" id="close" aria-label="close">✕</button><div id="pbody"></div></aside>
+
+<style>
+#inbox{position:fixed;inset:0;z-index:30;background:#0008;display:grid;place-items:center;padding:16px}
+#inbox>div{background:var(--card);border-radius:16px;max-width:620px;width:100%;max-height:85vh;overflow-y:auto;padding:20px}
+.it{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.it .t{white-space:pre-wrap;margin:6px 0}
+</style>
+<div id="inbox" class="hide" role="dialog"><div><div class="row" style="justify-content:space-between"><h2 style="font-size:24px" data-t="inboxH">סיפורים ותמונות שנשלחו אליך</h2><button class="btn" id="inboxClose" data-t="closeB">סגירה</button></div><p class="note" data-t="inboxNote">אישור מכניס את הסיפור (והתמונה, אם צורפה) לדף של האדם. מחיקה מסירה אותו מהרשימה.</p><div id="inboxList"></div></div></div>
+
+<!-- תמונות וסיפורים שנשמרו בתוך הדף עצמו, כדי שגם מי שלא מחובר לקלוד יראה אותם -->
+<script type="application/json" id="seed">{}</script>
+
+<script>
+{
+/* ---------- טקסטים של הממשק ---------- */
+const T={
+he:{title:'אילן היוחסין — אודס ורביצקי',intro:'מאודסה ומביאליסטוק, דרך הברונקס, אל ארץ ישראל. לוחצים על שם כדי לראות פרטים, תמונות וסיפורים.',lgOd:'ענף אודס (אודסקי)',lgRv:'ענף רביצקי',lgLv:'הדורות שלנו',fit:'כל העץ',jump:'מעבר לאדם…',inbox:'סיפורים שהתקבלו',inboxH:'סיפורים ותמונות שנשלחו אליך',closeB:'סגירה',inboxNote:'אישור מכניס את הסיפור (והתמונה, אם צורפה) לדף של האדם. מחיקה מסירה אותו מהרשימה.',
+ noPhoto:'עדיין אין תמונה',bio:'כמה מילים',dates:'תאריכים ומקומות',known:'מה ידוע',stories:'סיפורים',noStories:n=>`עוד אין סיפורים על ${n}.`,sources:'מקורות',del:'מחיקה',
+ tools:'כלי עריכה (רק אתה רואה)',editB:'עריכת שם ופרטים',addPh:'הוספת תמונה',mainPh:'קבע כתמונה ראשית',delPh:'הסרת התמונה המוצגת',storyPh:'סיפור, זיכרון או כמה מילים…',byPh:'מי סיפר (לא חובה)',addSt:'הוספת סיפור',
+ edH:'עריכת הפרטים',fN:'שם בעברית',fEn:'שם באנגלית',fY:'שנים',fBio:'כמה מילים (עברית)',fBioEn:'כמה מילים (אנגלית)',save:'שמירה',cancel:'ביטול',
+ sendH:'יש לכם סיפור או תמונה?',sendNote:'כתבו כאן, והסיפור יגיע ליהונתן. הוא יוסיף אותו לדף אחרי שיעבור עליו.',yourName:'השם שלכם',memory:n=>`מה אתם זוכרים על ${n}?`,attach:'צירוף תמונה (לא חובה)',send:'שליחה ליהונתן',
+ sending:'שולח…',sent:'תודה! הסיפור נשלח ליהונתן.',noSend:'אי אפשר לשלוח מכאן. העתיקו את הסיפור ושלחו ליהונתן בווטסאפ:',copy:'העתקה',copied:'הועתק. אפשר להדביק בווטסאפ.',storyAbout:(n,w)=>`סיפור על ${n} (מאת ${w}):`,
+ saveFail:'השמירה נכשלה. נסה שוב.',uploading:'מעלה…',upFail:'ההעלאה נכשלה (עד 20MB, קבצי תמונה בלבד).',loading:'התמונות והסיפורים עדיין נטענים…',approve:'אישור והוספה לדף',noInbox:'אין סיפורים חדשים.',sentBy:n=>'נשלחה ע״י '+n,hasStories:'יש סיפורים'},
+en:{title:'The Odess & Ravitzky Family Tree',intro:'From Odessa and Białystok, through the Bronx, to the Land of Israel. Click a name to see details, photos and stories.',lgOd:'Odess (Odessky) line',lgRv:'Ravitzky line',lgLv:'Our generations',fit:'Whole tree',jump:'Go to a person…',inbox:'Stories received',inboxH:'Stories and photos sent to you',closeB:'Close',inboxNote:'Approving adds the story (and photo, if any) to that person’s page. Delete removes it from the list.',
+ noPhoto:'No photo yet',bio:'A few words',dates:'Dates and places',known:'What we know',stories:'Stories',noStories:n=>`No stories about ${n} yet.`,sources:'Sources',del:'Delete',
+ tools:'Editing tools (only you see these)',editB:'Edit name and details',addPh:'Add photo',mainPh:'Make main photo',delPh:'Remove this photo',storyPh:'A story, a memory or a few words…',byPh:'Told by (optional)',addSt:'Add story',
+ edH:'Edit details',fN:'Name in Hebrew',fEn:'Name in English',fY:'Years',fBio:'A few words (Hebrew)',fBioEn:'A few words (English)',save:'Save',cancel:'Cancel',
+ sendH:'Do you have a story or a photo?',sendNote:'Write it here and it will reach Yehonatan. He will add it to the page after reading it.',yourName:'Your name',memory:n=>`What do you remember about ${n}?`,attach:'Attach a photo (optional)',send:'Send to Yehonatan',
+ sending:'Sending…',sent:'Thank you! Your story was sent to Yehonatan.',noSend:'It can’t be sent from here. Copy the story and send it to Yehonatan on WhatsApp:',copy:'Copy',copied:'Copied. You can paste it into WhatsApp.',storyAbout:(n,w)=>`A story about ${n} (from ${w}):`,
+ saveFail:'Saving failed. Try again.',uploading:'Uploading…',upFail:'Upload failed (images only, up to 20MB).',loading:'Photos and stories are still loading…',approve:'Approve and add',noInbox:'No new stories.',sentBy:n=>'Sent by '+n,hasStories:'Has stories'}};
+const CERT={'מאומת':'Verified','סביר':'Likely','סביר מאוד':'Very likely','השם הפרטי מאומת':'First name verified','השם מאומת':'Name verified','מהמצבה':'From the gravestone','מתעודת פטירה':'From a death certificate','מסיפור המשפחה':'Family story'};
+
+/* ---------- הנתונים מהמחקר (נכון ל-5/12/2026), בעברית ובאנגלית ---------- */
+const FS='https://www.familysearch.org/tree/person/details/', FG='https://www.findagrave.com/memorial/';
+const kid=(he,en)=>({n:he,br:'lv',E:{n:en}});
+const P={
+top:{n:'',fa:'larry',mo:'blumi'},
+blumi:{n:'בלומי אודס',nk:'סבתא בלומי',br:'lv',fa:'blumip',f:['נישאה לסבא לארי ב-1959. עלו ארצה ב-1969'],k:'ילדים: אברהם (אבי), משה, אילנה',
+ E:{n:'Blumi Odess',nk:'Grandma Blumi',f:['Married Grandpa Larry in 1959. They made aliyah in 1969'],k:'Children: Avraham (Avi), Moshe, Ilana'}},
+blumip:{n:'הורי סבתא בלומי',br:'lv',empty:1,f:['הענף הבא במחקר. יש עליו יותר תיעוד וסיפורים'],E:{n:'Grandma Blumi’s parents',f:['The next branch to research. It has more records and stories']}},
+avi:{n:'אברהם (אבי) אודס',nk:'ותמר',br:'lv',f:['הבכור של לארי ובלומי. שמו המלא אברהם יהושע, על שם אברהם מרדכי רביצקי','נשוי לתמר'],k:'ילדים: חניה, אריאל, נחמה, נריה',
+ E:{n:'Avraham (Avi) Odess',nk:'& Tamar',f:['Eldest child of Larry and Blumi. Full name Avraham Yehoshua, after Avraham Mordechai Ravitzky','Married to Tamar'],k:'Children: Chanya, Ariel, Nechama, Neriya'}},
+moshe:{n:'משה אודס',nk:'ונעמה',br:'lv',f:['בנם של לארי ובלומי. גדל בטינק, ניו ג׳רזי, ועלה ארצה עם המשפחה ב-1969','ערך את הראיון עם סבא לארי בתל השומר, י״ט–כ׳ בכסלו תשע״ה','נשוי לנעמה'],k:'ילדים: יהונתן, איל, אלעזר, נגה, עטרת, אלישע, אלקנה',
+ E:{n:'Moshe Odess',nk:'& Naama',f:['Son of Larry and Blumi. Grew up in Teaneck, New Jersey, and made aliyah with the family in 1969','Interviewed Grandpa Larry at Tel HaShomer, 19–20 Kislev 5775 (December 2014)','Married to Naama'],k:'Children: Yehonatan, Eyal, Elazar, Noga, Ateret, Elisha, Elkana'}},
+ilana:{n:'אילנה',nk:'וסטיב',br:'lv',f:['בתם של לארי ובלומי. נשואה לסטיב'],k:'בן: דניאל',E:{n:'Ilana',nk:'& Steve',f:['Daughter of Larry and Blumi. Married to Steve'],k:'Son: Daniel'}},
+y:{n:'יהונתן אודס',br:'lv',f:['בנם של משה ונעמה'],k:'ילדים: רוני, שובאל, חן שרה, אוריה',E:{n:'Yehonatan Odess',f:['Son of Moshe and Naama'],k:'Children: Roni, Shuval, Chen Sara, Uriya'}},
+chanya:kid('חניה','Chanya'),ariel:kid('אריאל','Ariel'),nechama:kid('נחמה','Nechama'),neriya:kid('נריה','Neriya'),
+eyal:kid('איל','Eyal'),elazar:kid('אלעזר','Elazar'),noga:kid('נגה','Noga'),ateret:kid('עטרת','Ateret'),elisha:kid('אלישע','Elisha'),elkana:kid('אלקנה','Elkana'),
+daniel:kid('דניאל','Daniel'),roni:kid('רוני','Roni'),shuval:kid('שובאל','Shuval'),chensara:kid('חן שרה','Chen Sara'),uriya:kid('אוריה','Uriya'),
+larry:{n:'אליעזר (לארי) אודס',nk:'״דאדי״',b:'1934',d:'2014',br:'od',fa:'eddie',mo:'ann',c:'מאומת',
+ dt:[['נולד','19/4/1934 · ד׳ באייר תרצ״ד, ניו יורק'],['נפטר','12/12/2014 · כ׳ בכסלו תשע״ה, תל השומר'],['קבור','ירקון, גוש גפן, קומה א׳']],
+ f:['נקרא על שם לאה, אמה של ״בובי״','למד ב-Young Israel of Pelham Parkway ובתיכון המדעים של ברונקס','NYU: תואר ראשון בהנדסת חשמל (1955) ותואר שני (1956). ראש ועד הסטודנטים, עם הסיסמה ״Odess.because״','שירת חצי שנה בחיל הקשר כסגן משנה, ושם התחיל לשמור שבת וכשרות','ביקר בארץ בתשעה באב 1967. קנה בית בטינק, ומכר אותו כשעלה ב-1969 כדי שלא יהיה פיתוי לחזור','בארץ עבד במוטורולה ובתעשייה האווירית'],
+ k:'אח: אלן (נולד בערך 1946), חזן ור״מ במדרשייה בכפר סבא; אשתו ג׳ודי',
+ src:[['מצבה ב-BillionGraves','https://billiongraves.com/grave/%D7%90%D7%9C%D7%99%D7%A2%D7%96%D7%A8-%D7%9C%D7%90%D7%A8%D7%99-%D7%90%D7%95%D7%93%D7%A1/114206871','Gravestone on BillionGraves']],
+ E:{n:'Eliezer (Larry) Odess',nk:'“Daddy” · Lawrence R. Odess',dt:[['Born','19 Apr 1934 · 4 Iyar 5694, New York'],['Died','12 Dec 2014 · 20 Kislev 5775, Tel HaShomer'],['Buried','Yarkon Cemetery, Gefen block, level 1']],
+  f:['Named after Leah, the mother of “Bubby”','Attended Young Israel of Pelham Parkway and the Bronx High School of Science','NYU: BEE in electrical engineering (1955) and MEE (1956). Student council president, campaign slogan “Odess.because”','Served six months in the Signal Corps as a second lieutenant, where he began keeping Shabbat and kashrut','Visited Israel on Tisha B’Av 1967. Bought a house in Teaneck and sold it on making aliyah in 1969, so there would be no temptation to go back','In Israel worked at Motorola and Israel Aerospace Industries'],
+  k:'Brother: Alan (born c. 1946), a cantor and teacher at the Midrasha in Kfar Saba; his wife Judy'}},
+eddie:{n:'יהודה מאיר (אדי) אודס',b:'1909',d:'1986',br:'od',fa:'aaron',mo:'mania',c:'מאומת',
+ dt:[['נולד','19/1/1909 · כ״ו בטבת תרס״ט, פורט ג׳רוויס, ניו יורק'],['נפטר','13/11/1986 · י״א בחשוון תשמ״ז'],['קבור','נתניה, שיכון ותיקים, חלקה ד׳ 8 1']],
+ f:['הבכור מבין שלושה בנים. לא דיבר יידיש','נהג במאפייה כשרה, אחר כך בעל מכבסה בלונג איילנד, ובסוף נהג מונית עם מדליון','נישא לאן ב-25/7/1931 בברונקס. גרו כ-40 שנה ב-2047 Holland Avenue, Pelham Parkway, קומה 5 דירה C','עלה ארצה ב-1975 עם אלן וג׳ודי'],
+ k:'אחים: אברהם (אייב, 1912–1997, סוואנה) ושלום (שלדון, 1919–1994, קווינס)',
+ src:[['FamilySearch GLLK-8S4',FS+'GLLK-8S4'],['JOWBR','https://jewishgen.org/databases/cemetery/jowbr_2.php?rec=J_ISRAEL_0153742']],
+ E:{n:'Yehuda Meir (Eddie) Odess',nk:'Edward M. Odess',dt:[['Born','19 Jan 1909 · 26 Tevet 5669, Port Jervis, New York'],['Died','13 Nov 1986 · 11 Cheshvan 5747'],['Buried','Netanya, Shikun Vatikim cemetery, plot D 8 1']],
+  f:['Eldest of three sons. Did not speak Yiddish','Drove for a kosher bakery, later owned a laundry on Long Island, and finally drove his own medallion taxi','Married Ann on 25 Jul 1931 in the Bronx. They lived about 40 years at 2047 Holland Avenue, Pelham Parkway, 5th floor, apt. C','Made aliyah in 1975 with Alan and Judy'],
+  k:'Brothers: Abraham (Abe, 1912–1997, Savannah) and Sheldon (Shalom, 1919–1994, Queens)'}},
+ann:{n:'חנה שרה (אן) אודס',nk:'״נני אני״ · לבית רביצקי',b:'1912',d:'1972',br:'rv',fa:'avm',mo:'sheindel',c:'מאומת',
+ dt:[['נולדה','3/7/1912 · י״ח בתמוז תרע״ב, ביאליסטוק (בהתאזרחות: 14/6/1912)'],['הגיעה','11/7/1920, בגיל 8, באוניית Imperator'],['נפטרה','אוקטובר 1972, מהתקף לב. מקום הקבר לא ידוע']],
+ f:['ב-1930 עבדה כמנהלת חשבונות, אחר כך מזכירה אצל אופטומטריסט','פעילה ציונית בהדסה','בשפל הכלכלי גרה עם אדי אצל הוריה במזרח הברונקס'],
+ k:'אחים: אירווינג (יצחק אייזיק, 1906–1941) ומקס (מנחם מנדל), בעל מאפייה',src:[['FamilySearch PSGF-SCV',FS+'PSGF-SCV']],
+ E:{n:'Chana Sara (Ann) Odess',nk:'“Nanny Annie” · née Ravitzky',dt:[['Born','3 Jul 1912 · 18 Tammuz 5672, Białystok (naturalization papers: 14 Jun 1912)'],['Arrived','11 Jul 1920, age 8, on the SS Imperator'],['Died','October 1972, of a heart attack. Burial place unknown']],
+  f:['A bookkeeper in 1930, later a secretary for an optometrist','An active Zionist in Hadassah','During the Depression lived with Eddie at her parents’ home in the East Bronx'],
+  k:'Brothers: Irving (Yitzchak Aizik, 1906–1941) and Max (Menachem Mendel), a bakery owner'}},
+aaron:{n:'אהרן אודסקי',nk:'״איירן״ ביידיש',b:'1879',d:'1941',br:'od',fa:'shulim',mo:'leah',c:'מאומת',
+ dt:[['נולד','6/10/1879 · י״ט בתשרי תר״מ, אודסה'],['הגיע','24/11/1906, באוניית Gregory Morch, אל אחותו רוזה בברוקלין'],['נפטר','13/5/1941 · ט״ז באייר תש״א'],['קבור','Beth David, אלמונט, ניו יורק']],
+ f:['מתקן מכשירים (ברשימת הנוסעים: Turner)','עזב את אודסה אחרי הפוגרום','לפי סיפור המשפחה עבד כקצב כדי לא לעבוד בשבת'],
+ k:'אחים: לייב (כ-1873), שמחה (1876), שרה (כ-1881), רייזה/רוזה (1885, שיקגו)',
+ src:[['רשימת הנוסעים, אליס איילנד','https://www.statueofliberty.org/arrival-details/?id=JFXC-22N','Passenger list, Ellis Island'],['FamilySearch 94TC-J84',FS+'94TC-J84']],
+ E:{n:'Aaron Odessky',nk:'“Ayren” in Yiddish · later Aaron Odess',dt:[['Born','6 Oct 1879 · 19 Tishrei 5640, Odessa'],['Arrived','24 Nov 1906, on the Gregory Morch, joining his sister Rosa in Brooklyn'],['Died','13 May 1941 · 16 Iyar 5701'],['Buried','Beth David, Elmont, New York']],
+  f:['An instrument repairman (passenger list: “Turner”)','Left Odessa after the pogrom','Family story: worked as a butcher so as not to work on Shabbat'],
+  k:'Siblings: Leib (c. 1873), Simcha (1876), Sara (c. 1881), Reiza/Rosa (1885, Chicago)'}},
+mania:{n:'מניה (מרי) אודס',nk:'לבית וייצמן (?)',b:'~1884',br:'od',c:'השם הפרטי מאומת',
+ f:['סיפרה שבפוגרום באודסה ניפצו את חלון הראווה של אמה','שמרה על הדלקת נרות','השכירה חדר בביתה לפרנסה; אחרי ששברה את הירך גרה אצל בניה (ב-1950 בסוואנה, אצל אייב)','קראה ללארי ״קאצ׳ט״ — שובב'],
+ k:'שם הנעורים לא ודאי: וייצמן, Weissman, Kackansky או Kardoy. מקום הקבר לא נמצא',src:[['FamilySearch 94TC-J8J',FS+'94TC-J8J']],
+ E:{n:'Mania (Mary) Odess',nk:'née Weitzman (?)',f:['Told how her mother’s shop window was smashed in the Odessa pogrom','Kept up lighting Shabbat candles','Rented out a room to make a living; after breaking her hip she lived with her sons (in 1950 in Savannah, with Abe)','Called Larry “kachet” — rascal'],
+  k:'Maiden name uncertain: Weitzman, Weissman, Kackansky or Kardoy. Grave not found'}},
+shulim:{n:'שולים-גרש אודסקי',b:'1847',br:'od',fa:'isser',mo:'feiga',c:'השם מאומת',dt:[['נולד','כנראה 3/8/1847 · כ״א באב תר״ז, אודסה']],
+ f:['רשום ב-1876 כ״תושב-עיר של ליפובץ״ (פלך קייב) שגר באודסה','נכדו שלדון (שלום) נקרא על שמו'],
+ E:{n:'Shulim-Gersh Odessky',dt:[['Born','probably 3 Aug 1847 · 21 Av 5607, Odessa']],f:['Registered in 1876 as a townsman of Lipovets (Kiev province) living in Odessa','His grandson Sheldon (Shalom) was named after him']}},
+leah:{n:'לאה אודסקי',br:'od',c:'השם הפרטי מאומת',f:['שם הנעורים לא ודאי: לויצקי או וישנביץ׳'],E:{n:'Leah Odessky',f:['Maiden name uncertain: Levitsky or Vishnevich']}},
+isser:{n:'איסר מיכל אודסקי',br:'od',c:'סביר',f:['מופיע כאבי שולים-גרש ברישום לידה מאודסה, 1847'],E:{n:'Isser-Mikhel Odessky',f:['Listed as Shulim-Gersh’s father in an Odessa birth record, 1847']}},
+feiga:{n:'פייגה רבקה',br:'od',c:'סביר',f:['מופיעה כאם שולים-גרש ברישום לידה מאודסה, 1847'],E:{n:'Feiga-Rivka',f:['Listed as Shulim-Gersh’s mother in an Odessa birth record, 1847']}},
+avm:{n:'אברהם מרדכי רביצקי הלוי',b:'1886',d:'1955',br:'rv',fa:'aharone',mo:'hinda',c:'מאומת',
+ dt:[['נולד','1886 בביאליסטוק (רישום לידה, אקט 142)'],['הגיע','11/7/1920, עם כל המשפחה'],['נפטר','28/6/1955 · ח׳ בתמוז תשט״ו'],['קבור','Riverside, סאדל ברוק, ניו ג׳רזי']],
+ f:['בביאליסטוק היה אורג; בניו יורק קצב ובעל אטליז','אחיו בנימין נסע במיוחד לביאליסטוק כדי להביא את המשפחה','התאזרח ב-1926. בספר הכתובות: ״Rev. Abr Ravitzky״'],
+ k:'אחים: יעקב, בנימין, הרמן (חיים/קדיש), סופי (שיפרה)',src:[['מצבה ב-Find a Grave',FG+'28474766','Gravestone on Find a Grave'],['FamilySearch PSGX-2DF',FS+'PSGX-2DF']],
+ E:{n:'Avraham Mordechai Ravitzky HaLevi',nk:'Abraham Ravitzky / Ravetz',dt:[['Born','1886 in Białystok (birth record, act 142)'],['Arrived','11 Jul 1920, with the whole family'],['Died','28 Jun 1955 · 8 Tammuz 5715'],['Buried','Riverside Cemetery, Saddle Brook, New Jersey']],
+  f:['A weaver in Białystok; in New York a butcher with his own meat market','His brother Benjamin travelled to Białystok specially to bring the family over','Naturalized in 1926. In the city directory: “Rev. Abr Ravitzky”'],
+  k:'Siblings: Jacob, Benjamin, Herman (Chaim/Kadish), Sophie (Shifra)'}},
+sheindel:{n:'שיינדל (סילביה) רביצקי',nk:'״בובי״ · לבית שומאכר',b:'1885',d:'1969',br:'rv',fa:'yitzchak',mo:'leahs',c:'מאומת',
+ dt:[['נולדה','10/5/1885'],['נפטרה','18/9/1969 · ו׳ בתשרי תש״ל, ברונקס'],['קבורה','ליד בעלה, Riverside, סאדל ברוק']],
+ f:['על המצבה: ״שיינדל בת ר׳ יצחק אייזיק״','התאזרחה בנפרד ב-1930','גרה בשנות ה-40 עם אדי ואן ב-Holland Avenue'],
+ src:[['מצבה ב-Find a Grave',FG+'28474766','Gravestone on Find a Grave'],['FamilySearch PSGX-BNG',FS+'PSGX-BNG']],
+ E:{n:'Sheindel (Sylvia) Ravitzky',nk:'“Bubby” · née Schumacher',dt:[['Born','10 May 1885'],['Died','18 Sep 1969 · 6 Tishrei 5730, Bronx'],['Buried','Beside her husband, Riverside, Saddle Brook']],
+  f:['Her gravestone reads “Sheindel daughter of R. Yitzchak Aizik”','Naturalized separately in 1930','In the 1940s lived with Eddie and Ann on Holland Avenue']}},
+aharone:{n:'אהרן אליהו רביצקי הלוי',b:'1858',d:'1922',br:'rv',fa:'meir',c:'סביר מאוד',dt:[['נפטר','11/10/1922 · ה׳ דסוכות תרפ״ג'],['קבור','Baron Hirsch, סטטן איילנד']],
+ f:['״מורה ורב״ — לימד עברית בביאליסטוק ואחר כך בברונקס','הגיע לניו יורק בערך ב-1906; המשפחה באה אחריו','על המצבה חרוט כד — סמל הלוויים'],
+ src:[['מצבה ב-Find a Grave',FG+'24629488','Gravestone on Find a Grave'],['FamilySearch PSH3-LVW',FS+'PSH3-LVW']],
+ E:{n:'Aharon Eliyahu Ravitzky HaLevi',nk:'Aron Rawicki',dt:[['Died','11 Oct 1922 · 5th day of Sukkot 5683'],['Buried','Baron Hirsch Cemetery, Staten Island']],
+  f:['“Teacher and rabbi” — taught Hebrew in Białystok and later in the Bronx','Came to New York around 1906; the family followed','A pitcher, the symbol of the Levites, is carved on his gravestone']}},
+hinda:{n:'הינדה רחל רביצקי',nk:'לבית קירשנבאום',b:'~1870',d:'1927',br:'rv',fa:'chaim',mo:'nifra',c:'סביר מאוד',dt:[['נפטרה','3/2/1927, ברונקס (תעודה 912)']],
+ f:['לפי הגילים ייתכן שאינה אמו הביולוגית של אברהם — מחכים לרישום הלידה המקורי מביאליסטוק'],
+ E:{n:'Hinda Rachel Ravitzky',nk:'née Kirschenbaum',dt:[['Died','3 Feb 1927, Bronx (certificate 912)']],f:['Judging by the ages, she may not be Avraham’s birth mother — awaiting the original birth record from Białystok']}},
+yitzchak:{n:'יצחק אייזיק שומאכר',br:'rv',c:'מהמצבה',f:['אבי בובי, לפי המצבה שלה. נכדו אירווינג נקרא על שמו'],E:{n:'Yitzchak Aizik Schumacher',f:['Bubby’s father, per her gravestone. His grandson Irving was named after him']}},
+leahs:{n:'לאה',nk:'אם בובי',br:'rv',c:'מסיפור המשפחה',f:['סבא לארי נקרא אליעזר על שמה'],E:{n:'Leah',nk:'Bubby’s mother',f:['Grandpa Larry was named Eliezer after her']}},
+meir:{n:'מאיר יצחק הלוי',br:'rv',c:'מהמצבה',f:['אבי אהרן אליהו, לפי המצבה בסטטן איילנד'],E:{n:'Meir Yitzchak HaLevi',f:['Aharon Eliyahu’s father, per the gravestone on Staten Island']}},
+chaim:{n:'חיים קדיש קירשנבאום',br:'rv',c:'מתעודת פטירה',f:['אבי הינדה. נכדו ״קדיש״ (1895) כנראה נקרא על שמו'],E:{n:'Chaim Kadish Kirschenbaum',f:['Hinda’s father. Her son “Kadish” (1895) was probably named after him']}},
+nifra:{n:'ניפרה קירשנבאום',br:'rv',c:'מתעודת פטירה',f:['אם הינדה, לפי תעודת הפטירה שלה'],E:{n:'Nifra Kirschenbaum',f:['Hinda’s mother, per Hinda’s death certificate']}}
+};
+/* ילדים (מהבכור לצעיר) — החלק התחתון של העץ */
+const KIDS={top:['avi','moshe','ilana'],avi:['chanya','ariel','nechama','neriya'],moshe:['y','eyal','elazar','noga','ateret','elisha','elkana'],ilana:['daniel'],y:['roni','shuval','chensara','uriya']};
+
+/* ---------- שפה ---------- */
+let L='he';try{L=localStorage.getItem('ft-lang')||'he'}catch(e){}
+if(location.hash==='#en')L='en';if(location.hash==='#he')L='he';
+const t=k=>T[L][k];
+
+/* ---------- עזרים ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>typeof u==='string'&&/^https:\/\//.test(u);
+const src=p=>p.src&&/^photos\/[\w.-]+$/.test(p.src)?p.src:'/_blob/'+encodeURIComponent(p.id||'');
+const col=br=>`var(--${br})`;
+let SEED={};try{SEED=JSON.parse($('#seed').textContent)||{}}catch(e){}
+const S={...SEED}; // לכל אדם: {ed,photos,stories}
+const view=id=>{const p=P[id],s=S[id]||{},e=s.ed||{},en=L==='en';const b=en?{...p,...(p.E||{}),c:CERT[p.c]||p.c}:p;
+  return{...b,n:(en?e.en:e.n)||b.n,yrs:e.yrs||[p.b,p.d].filter(Boolean).join('–'),bio:(en?e.bioEn||e.bio:e.bio||e.bioEn)||'',photos:s.photos||[],stories:s.stories||[]}};
+const initials=n=>n.replace(/[()״"“”&]/g,'').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+
+/* ---------- פריסת העץ: שעון חול סביב לארי ובלומי ---------- */
+const W=150,H=136,GX=22,ROW=172;
+const parents=id=>[P[id].mo,P[id].fa].filter(x=>x&&P[x]);
+let up={},maxD=0,slot=0;
+function lay(id,d){maxD=Math.max(maxD,d);const par=parents(id);par.forEach(q=>lay(q,d+1));up[id]={d,x:par.length?par.reduce((a,q)=>a+up[q].x,0)/par.length:slot++}}
+lay('top',0);
+let dn={},ds=0,maxL=0;
+function dl(id,l){maxL=Math.max(maxL,l);const k=[...(KIDS[id]||[])].reverse();k.forEach(c=>dl(c,l+1));dn[id]={l,x:k.length?(dn[k[0]].x+dn[k[k.length-1]].x)/2:ds++}}
+dl('top',0);
+const ac=(up.larry.x+up.blumi.x)/2, shA=Math.max(0,dn.top.x-ac), shD=Math.max(0,ac-dn.top.x);
+const pos={};
+for(const id in up)if(id!=='top')pos[id]={x:up[id].x+shA,r:maxD-up[id].d};
+for(const id in dn)if(id!=='top')pos[id]={x:dn[id].x+shD,r:maxD-1+dn[id].l};
+const cols=Math.max(...Object.values(pos).map(p=>p.x))+1, rows=maxD+maxL;
+const tw=cols*(W+GX)+60, th=rows*ROW+20;
+const X=id=>30+pos[id].x*(W+GX), Y=id=>pos[id].r*ROW+16;
+const tree=$('#tree');tree.style.width=tw+'px';tree.style.height=th+'px';
+let LINES='';
+{const ly=Y('larry')+H/2,lx=X('larry'),bx=X('blumi');
+ for(const id in pos){const par=parents(id);if(!par.length)continue;const cx=X(id)+W/2,cy=Y(id),my=cy-(ROW-H)/2-2;
+   LINES+=`M${cx} ${cy}V${my}`;par.forEach(q=>{LINES+=`M${cx} ${my}H${X(q)+W/2}V${Y(q)+H-8}`})}
+ LINES+=`M${Math.min(lx,bx)+W} ${ly}H${Math.max(lx,bx)}`;
+ for(const id in KIDS){const kids=KIDS[id],px=id==='top'?(lx+bx)/2+W/2:X(id)+W/2,py=id==='top'?ly:Y(id)+H-8,ky=Y(kids[0]),my=ky-(ROW-H)/2-2;
+   LINES+=`M${px} ${py}V${my}`;kids.forEach(c=>{LINES+=`M${px} ${my}H${X(c)+W/2}V${ky}`})}}
+
+function drawTree(){
+  let h='';
+  for(const id in pos){const v=view(id),ph=v.photos[0];
+    h+=`<button class="node${v.empty?' empty':''}" dir="${L==='he'?'rtl':'ltr'}" data-id="${id}" style="left:${X(id)}px;top:${Y(id)}px;--c:${col(v.br)}" aria-label="${esc(v.n)}">`+
+      (v.stories.length?`<span class="dot" title="${t('hasStories')}">●</span>`:'')+
+      `<span class="ph" style="background:${col(v.br)}">${ph?`<img alt="" src="${esc(src(ph))}">`:esc(v.empty?'+':initials(v.n))}</span>`+
+      `<span class="nm">${esc(v.n)}</span>${v.yrs?`<span class="yr" dir="ltr">${esc(v.yrs)}</span>`:(v.nk?`<span class="yr">${esc(v.nk)}</span>`:'')}</button>`;}
+  tree.innerHTML=`<svg width="${tw}" height="${th}"><path d="${LINES}"/></svg>`+h;
+}
+
+/* ---------- זום וגרירה ---------- */
+const wrap=$('#wrap'),sizer=$('#sizer');let sc=1;
+function setScale(s,keep){const old=sc;sc=Math.min(1.6,Math.max(.25,s));tree.style.transform=`scale(${sc})`;sizer.style.width=tw*sc+'px';sizer.style.height=th*sc+'px';
+  if(keep){wrap.scrollLeft=(wrap.scrollLeft+wrap.clientWidth/2)*sc/old-wrap.clientWidth/2;wrap.scrollTop=(wrap.scrollTop+wrap.clientHeight/2)*sc/old-wrap.clientHeight/2}}
+const fit=()=>{setScale(Math.min((wrap.clientWidth-10)/tw,(wrap.clientHeight-10)/th));wrap.scrollTop=0};
+function focusOn(id){wrap.scrollTo({left:(X(id)+W/2)*sc-wrap.clientWidth/2,top:(Y(id)+H/2)*sc-wrap.clientHeight/2,behavior:'smooth'})}
+$('#zin').onclick=()=>setScale(sc*1.2,1);$('#zout').onclick=()=>setScale(sc/1.2,1);$('#zfit').onclick=fit;
+let dg=null,moved=0;
+wrap.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dg={x:e.clientX,y:e.clientY,l:wrap.scrollLeft,t:wrap.scrollTop};moved=0});
+addEventListener('pointermove',e=>{if(!dg)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y;if(Math.abs(dx)+Math.abs(dy)>4){moved=1;wrap.classList.add('drag')}wrap.scrollLeft=dg.l-dx;wrap.scrollTop=dg.t-dy});
+addEventListener('pointerup',()=>{dg=null;wrap.classList.remove('drag')});
+wrap.addEventListener('click',e=>{const b=e.target.closest('.node');if(b&&!moved)openP(b.dataset.id)});
+const jump=$('#jump');
+jump.onchange=()=>{if(jump.value){focusOn(jump.value);openP(jump.value);jump.value=''}};
+
+/* ---------- החלפת שפה ---------- */
+function applyLang(){
+  document.documentElement.lang=L;document.documentElement.dir=L==='he'?'rtl':'ltr';
+  document.title=L==='he'?'אילן היוחסין של משפחת אודס':'The Odess Family Tree';
+  document.querySelectorAll('[data-t]').forEach(el=>{el.textContent=t(el.dataset.t)});
+  const lb=$('#langBtn');lb.textContent=L==='he'?'English':'עברית';lb.lang=L==='he'?'en':'he';
+  jump.innerHTML=`<option value="">${esc(t('jump'))}</option>`+Object.keys(pos).filter(id=>!P[id].empty).sort((a,b)=>pos[a].r-pos[b].r||pos[b].x-pos[a].x).map(id=>`<option value="${id}">${esc(view(id).n)}</option>`).join('');
+  drawTree();renderP();renderInbox();
+}
+$('#langBtn').onclick=()=>{L=L==='he'?'en':'he';try{localStorage.setItem('ft-lang',L)}catch(e){}applyLang()};
+
+/* ---------- חלון הפרטים ---------- */
+const panel=$('#panel'),pb=$('#pbody');let cur=null,curImg=0,editing=false;
+let db=null,user=null,assets=null,owner=false,me=null;
+function openP(id){cur=id;curImg=0;editing=false;renderP();panel.classList.add('open');panel.setAttribute('aria-hidden','false');try{history.replaceState(null,'','#p-'+id)}catch(e){}}
+function closeP(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');cur=null;try{history.replaceState(null,'',location.pathname)}catch(e){}}
+$('#close').onclick=closeP;addEventListener('keydown',e=>{if(e.key==='Escape'){closeP();$('#inbox').classList.add('hide')}});
+
+function renderP(){
+  if(!cur)return;const v=view(cur),c=col(v.br);
+  let h=`<div style="--c:${c}">${v.c?`<span class="cert">${esc(v.c)}</span>`:''}<h2 style="color:${c}">${esc(v.n)}</h2>`+
+    `<p class="sub">${esc(v.nk||'')}${v.nk&&v.yrs?' · ':''}${v.yrs?`<bdi dir="ltr">${esc(v.yrs)}</bdi>`:''}</p>`;
+  if(v.photos.length){const p=v.photos[Math.min(curImg,v.photos.length-1)];
+    h+=`<div class="hero"><img alt="${esc(p.cap||v.n)}" src="${esc(src(p))}"></div>${p.cap?`<p class="cap">${esc(p.cap)}</p>`:''}`;
+    if(v.photos.length>1)h+=`<div class="thumbs">${v.photos.map((p,i)=>`<button data-img="${i}" class="${i===curImg?'on':''}" aria-label="${i+1}"><img alt="" src="${esc(src(p))}"></button>`).join('')}</div>`;
+  }else h+=`<div class="hero">${t('noPhoto')}</div>`;
+  if(v.bio)h+=`<h3>${t('bio')}</h3><p style="white-space:pre-wrap">${esc(v.bio)}</p>`;
+  if(v.dt)h+=`<h3>${t('dates')}</h3><dl class="kv">${v.dt.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
+  if(v.f)h+=`<h3>${t('known')}</h3><ul>${v.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(v.k)h+=`<p class="note" style="margin-top:10px">${esc(v.k)}</p>`;
+  h+=`<h3>${t('stories')}</h3>`+(v.stories.length?v.stories.map((s,i)=>`<div class="story" dir="auto">${esc(s.t)}${s.photo?`<img alt="" src="${esc(src({id:s.photo,src:s.photoSrc}))}">`:''}<small>${esc(s.by||'')}${s.at?' · '+esc(s.at):''}${owner?` · <button class="btn" style="min-height:32px" data-delst="${i}">${t('del')}</button>`:''}</small></div>`).join(''):`<p class="note">${esc(t('noStories')(v.n))}</p>`);
+  if(v.src)h+=`<h3>${t('sources')}</h3><ul class="src">${v.src.filter(s=>okUrl(s[1])).map(s=>`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(L==='en'&&s[2]?s[2]:s[0])}</a></li>`).join('')}</ul>`;
+  h+=owner?ownerTools(v):sendForm(v);
+  pb.innerHTML=h+'</div>';
+}
+function ownerTools(v){
+  const e=(S[cur]||{}).ed||{};
+  if(editing)return `<h3>${t('edH')}</h3><form class="form" id="edF"><label>${t('fN')}<input name="n" value="${esc(e.n||P[cur].n)}"></label><label>${t('fEn')}<input name="en" dir="ltr" value="${esc(e.en||(P[cur].E||{}).n||'')}"></label><label>${t('fY')}<input name="yrs" dir="ltr" value="${esc(v.yrs||'')}" placeholder="1934–2014"></label><label>${t('fBio')}<textarea name="bio" dir="rtl">${esc(e.bio||'')}</textarea></label><label>${t('fBioEn')}<textarea name="bioEn" dir="ltr">${esc(e.bioEn||'')}</textarea></label><div class="row"><button class="btn pri">${t('save')}</button><button class="btn" type="button" id="edCancel">${t('cancel')}</button></div></form>`;
+  return `<h3>${t('tools')}</h3><div class="row"><button class="btn" id="edOpen">${t('editB')}</button>${assets?`<label class="btn" style="display:inline-flex;align-items:center">${t('addPh')}<input type="file" accept="image/*" id="upPh" class="hide"></label>`:''}${v.photos.length?`<button class="btn" id="phMain">${t('mainPh')}</button><button class="btn" id="phDel">${t('delPh')}</button>`:''}</div>`+
+   `<form class="form" id="stF"><textarea name="t" dir="auto" placeholder="${esc(t('storyPh'))}" required></textarea><input name="by" placeholder="${esc(t('byPh'))}"><button class="btn pri">${t('addSt')}</button></form><p class="note" id="msg"></p>`;
+}
+function sendForm(v){
+  return `<h3>${t('sendH')}</h3><p class="note">${t('sendNote')}</p><form class="form" id="sendF"><input name="name" placeholder="${esc(t('yourName'))}" required><textarea name="t" dir="auto" placeholder="${esc(t('memory')(v.n))}" required></textarea>${assets?`<label class="note">${t('attach')} <input type="file" name="ph" accept="image/*"></label>`:''}<button class="btn pri">${t('send')}</button></form><p class="note" id="msg"></p>`;
+}
+const today=()=>{const d=new Date();return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()};
+const msg=(x,ok)=>{const m=$('#msg');if(m){m.textContent=x;m.className=ok?'ok':'note'}};
+
+async function savePerson(id,patch){
+  const s={...(S[id]||{}),...patch};S[id]=s;drawTree();renderP();
+  try{await db.doc('people/'+id).set(s)}catch(e){msg(t('saveFail'))}
+}
+async function upload(file){if(!assets||!file)return null;if(file.size>20*1024*1024)throw new Error('big');const r=await assets.upload(file);return r.id}
+
+pb.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.img){curImg=+b.dataset.img;renderP();return}
+  const v=view(cur);
+  if(b.id==='edOpen'){editing=true;renderP()}
+  if(b.id==='edCancel'){editing=false;renderP()}
+  if(b.id==='phMain'&&curImg>0){const ph=[...v.photos];ph.unshift(ph.splice(curImg,1)[0]);curImg=0;savePerson(cur,{photos:ph})}
+  if(b.id==='phDel'){const ph=v.photos.filter((_,i)=>i!==curImg);curImg=0;savePerson(cur,{photos:ph})}
+  if(b.dataset.delst){savePerson(cur,{stories:v.stories.filter((_,i)=>i!==+b.dataset.delst)})}
+});
+pb.addEventListener('change',async e=>{
+  if(e.target.id!=='upPh')return;const f=e.target.files[0];if(!f)return;msg(t('uploading'));
+  try{const id=await upload(f);const v=view(cur);curImg=v.photos.length;savePerson(cur,{photos:[...v.photos,{id,cap:''}]})}catch(err){msg(t('upFail'))}
+});
+pb.addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.target),v=view(cur);
+  if(e.target.id==='edF'){const ed={n:f.get('n').trim()||P[cur].n,en:f.get('en').trim(),yrs:f.get('yrs').trim(),bio:f.get('bio').trim(),bioEn:f.get('bioEn').trim()};editing=false;savePerson(cur,{ed})}
+  if(e.target.id==='stF'){const x=f.get('t').trim();if(x)savePerson(cur,{stories:[...v.stories,{t:x,by:f.get('by').trim(),at:today()}]})}
+  if(e.target.id==='sendF')sendStory(f,v,e.target);
+});
+async function sendStory(f,v,form){
+  const text=f.get('t').trim(),name=f.get('name').trim();if(!text)return;
+  const btn=form.querySelector('button');btn.disabled=true;msg(t('sending'));
+  try{
+    if(!db||!me)throw 0;
+    let photo=null;const file=f.get('ph');if(file&&file.size)photo=await upload(file);
+    const ref=db.doc('inbox/'+me),snap=await ref.get(),items=snap.exists?[...(snap.data().items||[])]:[];
+    items.push({k:Date.now().toString(36),pid:cur,name,text,photo,at:today()});
+    await ref.set({items});form.reset();msg(t('sent'),1);
+  }catch(err){
+    const m=$('#msg');m.className='note';m.textContent=t('noSend')+' ';
+    const cp=document.createElement('button');cp.type='button';cp.className='btn';cp.textContent=t('copy');m.append(cp);
+    cp.onclick=async()=>{try{await navigator.clipboard.writeText(t('storyAbout')(v.n,name)+'\n'+text);msg(t('copied'),1)}catch(_){}};
+  }finally{btn.disabled=false}
+}
+
+/* ---------- תיבת הסיפורים של יהונתן ---------- */
+let inbox=[];
+function renderInbox(){
+  const all=inbox.flatMap(d=>(d.items||[]).map(it=>({...it,doc:d.id})));
+  $('#inboxN').textContent=all.length;
+  $('#inboxList').innerHTML=all.length?all.map(it=>`<div class="it"><b>${esc(P[it.pid]?view(it.pid).n:'')}</b> · <span class="note">${esc(it.name)} · ${esc(it.at)}</span><div class="t" dir="auto">${esc(it.text)}</div>${it.photo?`<img alt="" src="${esc(src({id:it.photo}))}" style="max-width:100%;border-radius:8px">`:''}<div class="row"><button class="btn pri" data-ok="${esc(it.doc)}|${esc(it.k)}">${t('approve')}</button><button class="btn" data-no="${esc(it.doc)}|${esc(it.k)}">${t('del')}</button></div></div>`).join(''):`<p class="note">${t('noInbox')}</p>`;
+}
+async function dropItem(doc,k){const d=inbox.find(x=>x.id===doc);if(!d)return;await db.doc('inbox/'+doc).set({items:(d.items||[]).filter(i=>i.k!==k)})}
+$('#inboxList').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const [doc,k]=(b.dataset.ok||b.dataset.no).split('|');
+  const it=inbox.find(x=>x.id===doc)?.items.find(i=>i.k===k);if(!it)return;b.disabled=true;
+  try{if(b.dataset.ok&&P[it.pid]){const v=view(it.pid),s={...(S[it.pid]||{})};
+      s.stories=[...v.stories,{t:it.text,by:it.name,at:it.at,photo:it.photo||null}];if(it.photo)s.photos=[...v.photos,{id:it.photo,cap:t('sentBy')(it.name)}];
+      S[it.pid]=s;await db.doc('people/'+it.pid).set(s);drawTree()}
+    await dropItem(doc,k)}catch(_){b.disabled=false}
+});
+$('#inboxBtn').onclick=()=>$('#inbox').classList.remove('hide');
+$('#inboxClose').onclick=()=>$('#inbox').classList.add('hide');
+
+/* ---------- הפעלה ---------- */
+applyLang();
+if(wrap.clientWidth<700)setScale(.62);else{fit();if(sc<.5)setScale(.55)}
+requestAnimationFrame(()=>{const h=location.hash.match(/^#p-(\w+)$/);if(h&&pos[h[1]]){openP(h[1]);focusOn(h[1])}else if(sc<.7)focusOn('larry')});
+
+(async()=>{
+  const st=$('#status');
+  try{if(window.claude){[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);assets=await claude.use('assets')}}catch(e){}
+  if(!db)return;
+  owner=(await user?.isOwner())??false;me=await user?.id?.()??null;
+  const tm=setTimeout(()=>st.textContent=t('loading'),10000);
+  db.collection('people').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(tm);st.textContent=''}
+    s.docs.forEach(d=>{if(P[d.id])S[d.id]=d.data()});drawTree();if(!editing)renderP()},()=>{clearTimeout(tm);st.textContent=''});
+  if(owner){$('#inboxBtn').classList.remove('hide');db.collection('inbox').onSnapshot(s=>{inbox=s.docs.map(d=>({id:d.id,...d.data()}));renderInbox()},()=>{})}
+  renderP();
+})();
+}
+</script>
+</body>
+</html>
